@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Withdrawals</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f4f4f4; }
+    .container { max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,.1); }
+    h1 { text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+    th { background: #222; color: white; }
+    tr:nth-child(even) { background: #f2f2f2; }
+    .total { margin-top: 15px; font-weight: bold; text-align: right; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Daily Withdrawals</h1>
+    <p style="text-align:center">From November 1, 2025 until today</p><table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Amount (USD)</th>
+    </tr>
+  </thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<div class="total" id="total"></div>
+
+  </div>  <script>
+    const start = new Date('2025-11-01');
+    const today = new Date();
+    const amount = 4.2;
+    const rows = document.getElementById('rows');
+    let total = 0;
+
+    for (let d = new Date(start); d <= today; d.setDate(d.getDate() + 1)) {
+      const dateStr = d.toISOString().split('T')[0];
+      total += amount;
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${dateStr}</td><td>$${amount.toFixed(2)}</td>`;
+      rows.appendChild(tr);
+    }
+
+    document.getElementById('total').innerText = `Total Withdrawn: $${total.toFixed(2)}`;
+  </script></body>
+</html>
